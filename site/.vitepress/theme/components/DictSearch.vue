@@ -141,8 +141,14 @@ onUnmounted(() => {
 });
 
 watch(mode, () => {
+  // Gạt ngôn ngữ phải đứng yên tại chỗ: giữ mục đang đọc, giữ vị trí cuộn.
+  const y = window.scrollY;
+  activeIdx.value = -1;
   if (!letters.value.includes(letter.value)) letter.value = letters.value[0] || 'A';
-  ensureOpen();
+  nextTick(() => {
+    document.querySelector('.dict-results-wrap')?.scrollTo({ top: 0 });
+    requestAnimationFrame(() => requestAnimationFrame(() => window.scrollTo(0, y)));
+  });
 });
 </script>
 

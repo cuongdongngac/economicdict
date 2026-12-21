@@ -140,15 +140,18 @@ h1 { color: var(--vp-c-brand-3); }
   font-weight: 600;
 }
 
-/* ---- Parallel entry block ---- */
+/* ---- Parallel entry block (peek button pinned in place, cf. Sociology) ---- */
 .parallel {
+  position: relative;
   border: 1px solid var(--vp-c-divider);
   border-radius: 10px;
   background: var(--dict-soft-bg);
   padding: 14px 18px;
   margin: 14px 0;
   scroll-margin-top: calc(var(--vp-nav-height) + var(--dict-topbar-h, 120px) + 8px);
+  transition: border-color 0.15s ease;
 }
+.parallel:hover { border-color: var(--vp-c-brand-soft); }
 .parallel-head {
   display: flex;
   align-items: baseline;
@@ -156,35 +159,60 @@ h1 { color: var(--vp-c-brand-3); }
   flex-wrap: wrap;
   border-bottom: 1px solid var(--vp-c-divider);
   padding-bottom: 8px;
+  padding-right: 52px;
   margin-bottom: 8px;
 }
 .parallel-term { margin: 0 !important; font-size: 1.35rem; color: var(--vp-c-brand-3); }
 .parallel-alt { color: var(--vp-c-text-2); }
 .parallel-toggle {
-  margin-left: auto;
-  border: 1px solid var(--vp-c-brand-1);
-  color: var(--vp-c-brand-1);
-  border-radius: 6px;
-  padding: 2px 10px;
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 2;
+  border: 1px solid var(--vp-c-divider);
+  background: var(--vp-c-bg);
+  color: var(--vp-c-text-2);
+  font-size: 10.5px;
   font-weight: 700;
+  letter-spacing: 0.03em;
+  line-height: 1;
+  padding: 4px 7px;
+  border-radius: 6px;
+  cursor: pointer;
+  opacity: 0.65;
+  transition: opacity 0.15s ease, color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+}
+.parallel:hover .parallel-toggle,
+.parallel-toggle:focus-visible,
+.parallel-toggle.active { opacity: 1; }
+.parallel-toggle:hover { color: var(--vp-c-brand-1); border-color: var(--vp-c-brand-1); }
+.parallel-toggle.active {
+  background: var(--vp-c-brand-soft);
+  color: var(--vp-c-brand-1);
+  border-color: var(--vp-c-brand-1);
 }
 .parallel-body { overflow-wrap: break-word; }
 .parallel-body p { margin: 0.6em 0; line-height: 1.65; }
+.parallel-body > :first-child { margin-top: 0; }
+.parallel-body > :last-child { margin-bottom: 0; }
 .parallel-second {
-  margin-top: 10px;
-  border-top: 1px dashed var(--vp-c-brand-1);
-  padding-top: 6px;
+  margin-top: 12px;
+  padding: 10px 12px 2px;
+  border-top: 1px dashed var(--vp-c-divider);
+  border-left: 3px solid var(--vp-c-brand-1);
+  border-radius: 0 6px 6px 0;
+  background: var(--vp-c-bg);
 }
 .parallel-second-tag {
   display: inline-block;
-  font-size: 0.75rem;
+  font-size: 10px;
   font-weight: 700;
-  color: #fff;
-  background: var(--vp-c-brand-2);
-  border-radius: 4px;
-  padding: 1px 8px;
-  margin-bottom: 4px;
+  letter-spacing: 0.08em;
+  margin-bottom: 6px;
+  opacity: 0.8;
+  color: var(--vp-c-brand-1);
 }
+.parallel-second-body { color: var(--vp-c-text-2); font-size: 0.95em; line-height: 1.68; }
 a.xref { color: var(--vp-c-brand-1); text-decoration: underline dotted; }
 
 /* ---- Figures & formulas ---- */
@@ -237,4 +265,5 @@ code.tex-raw { color: #b00; }
   }
   .dict-results-wrap { max-height: 36vh; }
   .parallel { padding: 10px 12px; }
+  .parallel-toggle { opacity: 0.85; }
 }
