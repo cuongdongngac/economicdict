@@ -1,0 +1,24 @@
+# RULE — Ghim thanh điều hướng + cụm tra từ (VitePress)
+
+Rule dùng chung cho các web từ điển song ngữ. Đọc kèm `BILINGUAL_DICT_RULE.md`.
+
+## 1. Nguyên tắc tầng (z-index)
+
+- Nav của VitePress (`.VPNav`) luôn ở tầng cao nhất, `position: fixed`, không bị thanh tìm kiếm đè.
+- Thanh tìm kiếm (`.dict-topbar`: ô nhập từ + dải chữ cái A–Z) ghim ngay dưới Nav bằng `position: sticky; top: var(--vp-nav-height)`, nền đặc.
+- Sidebar kết quả (`.dict-sidebar`) tách riêng bên dưới, ghim bằng `position: sticky` với `top` = chiều cao Nav + chiều cao thanh tìm kiếm (đo bằng JS, biến `--dict-topbar-h`); danh sách kết quả cuộn độc lập bên trong. Khung đọc bên phải cuộn theo trang. Không dùng `position: fixed` (tránh lệch trên mobile khi thanh địa chỉ co giãn).
+
+## 2. Bố cục
+
+- Nội dung full-bleed hết màn hình (bỏ mọi `max-width` của `.container`/`.content`/`.content-container`), desktop lẫn mobile; ẩn `outline` trang tra từ.
+- Thanh tìm kiếm full-width ghim trên cùng; bên dưới chia 2 cột: sidebar kết quả trái (~320px, chỉ danh sách + dòng đếm) và khung đọc phải.
+- Nút gạt VI/EN chỉ có **một chỗ duy nhất** trên thanh Nav (slot `nav-bar-content-after`), không đặt thêm cạnh ô tìm kiếm. Nút này chỉ định hướng bắt đầu tra (VI→EN hay EN→VI): vừa đổi ngôn ngữ hiển thị, vừa đảo chiều tìm kiếm.
+- Dải chữ cái một hàng cuộn ngang trên desktop (giữ chiều cao thanh tìm kiếm ổn định); mobile cho xuống hàng.
+- Mobile (<=900px) giữ nguyên mọi quy tắc ghim: thanh tìm kiếm vẫn `sticky` dưới Nav; sidebar xếp chồng lên trên, danh sách kết quả cao tối đa 36vh và cuộn riêng; bấm kết quả thì trang cuộn tới khung đọc (nhờ `scroll-margin-top`).
+- Chống tràn màn hình hẹp: từ dài trong kết quả và bài đọc được ngắt (`overflow-wrap`), công thức KaTeX khối cuộn ngang trong khung.
+
+## 3. Hành vi
+
+- Gõ là lọc ngay (debounce ~120ms); Enter nhảy tới mục đầu tiên; Esc xóa ô nhập; mũi tên lên/xuống di chuyển giữa các kết quả.
+- URL `?q=` + `?id=` phản ánh trạng thái tra cứu, chia sẻ được; tải lại trang giữ nguyên kết quả.
+- Nhấp đúp (hoặc nút `+EN/+VI`) mở ngôn ngữ thứ hai ngay dưới mục từ đang đọc.

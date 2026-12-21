@@ -1,0 +1,240 @@
+/* Economics bilingual dictionary theme (light only, brand blue). */
+:root {
+  --vp-c-brand-1: #0066cc;
+  --vp-c-brand-2: #0053a6;
+  --vp-c-brand-3: #003f7d;
+  --vp-c-brand-soft: #e3eefb;
+  --dict-soft-bg: #f0f6fd;
+}
+
+/* Full-bleed reading area: use the whole screen on desktop and mobile */
+.VPDoc .container,
+.VPDoc .content,
+.VPDoc .content-container { max-width: none !important; }
+
+h1 { color: var(--vp-c-brand-3); }
+
+/* ---- Hero + guide (bilingual, driven by VI/EN mode) ---- */
+.dict-hero h1 { margin-bottom: 0; }
+.dict-tagline { color: var(--vp-c-text-2); margin-top: 4px; }
+.guide-content { max-width: 860px; }
+.guide-content h2 { margin-top: 28px; }
+.guide-content li { margin: 4px 0; line-height: 1.6; }
+
+/* ---- Fixed topbar + separate results sidebar + reading pane ---- */
+.dict-topbar {
+  position: sticky;
+  top: var(--vp-nav-height);
+  z-index: 5;
+  background: var(--vp-c-bg);
+  padding: 12px 0 8px;
+  border-bottom: 1px solid var(--vp-c-divider);
+}
+.dict-layout {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+}
+.dict-sidebar {
+  flex: 0 0 320px;
+  width: 320px;
+  position: sticky;
+  top: calc(var(--vp-nav-height) + var(--dict-topbar-h, 120px));
+  height: calc(100vh - var(--vp-nav-height) - var(--dict-topbar-h, 120px));
+  display: flex;
+  flex-direction: column;
+  background: var(--vp-c-bg);
+  border-right: 1px solid var(--vp-c-divider);
+  padding: 12px 12px 12px 0;
+}
+.dict-sidebar .dict-status { flex: 0 0 auto; margin: 0 0 6px; }
+.dict-results-wrap {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+.dict-main {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding-top: 12px;
+}
+.dict-main .parallel:first-child { margin-top: 0; }
+.dict-row { display: flex; gap: 8px; }
+.dict-row input[type="search"] {
+  flex: 1;
+  min-width: 0;
+  font-size: 1rem;
+  padding: 9px 12px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 8px;
+  background: var(--vp-c-bg);
+  color: var(--vp-c-text-1);
+}
+.dict-row input[type="search"]:focus {
+  outline: 2px solid var(--vp-c-brand-1);
+  border-color: var(--vp-c-brand-1);
+}
+.dict-letters {
+  display: flex;
+  gap: 2px;
+  margin-top: 8px;
+  padding-bottom: 2px;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+.dict-letters button {
+  flex: 0 0 auto;
+  min-width: 30px;
+  padding: 4px 6px;
+  border-radius: 6px;
+  font-weight: 600;
+  color: var(--vp-c-text-2);
+}
+.dict-letters button:hover { background: var(--dict-soft-bg); }
+.dict-letters button.on {
+  background: var(--vp-c-brand-1);
+  color: #fff;
+}
+
+/* ---- VI/EN toggle ---- */
+.lang-toggle {
+  display: inline-flex;
+  border: 1px solid var(--vp-c-brand-1);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.lang-toggle button {
+  padding: 6px 12px;
+  font-weight: 700;
+  color: var(--vp-c-brand-1);
+  background: transparent;
+}
+.lang-toggle button.on {
+  background: var(--vp-c-brand-1);
+  color: #fff;
+}
+
+/* ---- Results ---- */
+.dict-status { color: var(--vp-c-text-2); margin: 8px 0; }
+.dict-results { list-style: none; padding: 0; margin: 0; }
+.dict-results li { border-bottom: 1px solid var(--vp-c-divider); }
+.dict-results li.active { background: var(--dict-soft-bg); }
+.dict-results li.open { background: var(--vp-c-brand-soft); }
+.dict-hit {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 7px 10px;
+  text-decoration: none !important;
+  color: inherit !important;
+}
+.dict-hit-term { font-weight: 600; color: var(--vp-c-brand-1); overflow-wrap: anywhere; }
+.dict-hit-alt { color: var(--vp-c-text-2); font-size: 0.9em; }
+.dict-hit mark, .parallel-term mark { background: #ffe58f; border-radius: 3px; }
+.dict-more {
+  margin: 12px 0;
+  padding: 8px 16px;
+  border: 1px solid var(--vp-c-brand-1);
+  border-radius: 8px;
+  color: var(--vp-c-brand-1);
+  font-weight: 600;
+}
+
+/* ---- Parallel entry block ---- */
+.parallel {
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 10px;
+  background: var(--dict-soft-bg);
+  padding: 14px 18px;
+  margin: 14px 0;
+  scroll-margin-top: calc(var(--vp-nav-height) + var(--dict-topbar-h, 120px) + 8px);
+}
+.parallel-head {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--vp-c-divider);
+  padding-bottom: 8px;
+  margin-bottom: 8px;
+}
+.parallel-term { margin: 0 !important; font-size: 1.35rem; color: var(--vp-c-brand-3); }
+.parallel-alt { color: var(--vp-c-text-2); }
+.parallel-toggle {
+  margin-left: auto;
+  border: 1px solid var(--vp-c-brand-1);
+  color: var(--vp-c-brand-1);
+  border-radius: 6px;
+  padding: 2px 10px;
+  font-weight: 700;
+}
+.parallel-body { overflow-wrap: break-word; }
+.parallel-body p { margin: 0.6em 0; line-height: 1.65; }
+.parallel-second {
+  margin-top: 10px;
+  border-top: 1px dashed var(--vp-c-brand-1);
+  padding-top: 6px;
+}
+.parallel-second-tag {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #fff;
+  background: var(--vp-c-brand-2);
+  border-radius: 4px;
+  padding: 1px 8px;
+  margin-bottom: 4px;
+}
+a.xref { color: var(--vp-c-brand-1); text-decoration: underline dotted; }
+
+/* ---- Figures & formulas ---- */
+.dict-fig { margin: 12px auto; max-width: 620px; text-align: center; }
+.dict-fig svg { max-width: 100%; height: auto; }
+.dict-fig img { max-width: 100%; height: auto; }
+.katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
+code.tex-raw { color: #b00; }
+
+/* ---- PWA ---- */
+.pwa-btn {
+  background: var(--vp-c-brand-1);
+  color: #fff;
+  font-weight: 700;
+  border-radius: 8px;
+  padding: 8px 18px;
+}
+.pwa .pwa-btn { position: fixed; right: 16px; bottom: 16px; z-index: 30; box-shadow: 0 2px 12px rgba(0,0,0,.25); }
+.pwa .pwa-x {
+  position: fixed; right: 96px; bottom: 20px; z-index: 30;
+  width: 28px; height: 28px; border-radius: 50%;
+  background: var(--vp-c-bg); border: 1px solid var(--vp-c-divider);
+}
+.pwa-help {
+  position: fixed; right: 16px; bottom: 16px; z-index: 30;
+  background: var(--vp-c-bg); border: 1px solid var(--vp-c-divider);
+  border-radius: 10px; padding: 12px 16px; max-width: 320px;
+  box-shadow: 0 4px 20px rgba(0,0,0,.2);
+}
+.pwa-help .pwa-btn { position: static; box-shadow: none; }
+.pwa-toast {
+  position: fixed; left: 50%; transform: translateX(-50%); bottom: 16px; z-index: 30;
+  background: #333; color: #fff; border-radius: 8px; padding: 10px 16px;
+}
+.pwa-toast button { color: #ffd666; font-weight: 700; margin-left: 8px; }
+
+@media (max-width: 900px) {
+  .VPDoc { padding: 16px 12px 64px; }
+  .dict-topbar { padding: 10px 0 6px; }
+  .dict-letters { flex-wrap: wrap; overflow-x: visible; white-space: normal; }
+  .dict-layout { flex-direction: column; }
+  .dict-sidebar {
+    position: static;
+    width: auto;
+    flex: none;
+    height: auto;
+    border-right: none;
+    border-bottom: 1px solid var(--vp-c-divider);
+    padding: 12px 0;
+  }
+  .dict-results-wrap { max-height: 36vh; }
+  .parallel { padding: 10px 12px; }
+}

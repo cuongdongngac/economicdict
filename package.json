@@ -1,0 +1,13 @@
+{
+  "name": "econdict",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Oxford Dictionary of Economics — bilingual English-Vietnamese web (VitePress)",
+  "scripts": {
+    "dev": "npm --prefix site run dev",
+    "build": "npm --prefix site run build",
+    "preview": "npm --prefix site run preview",
+    "convert": "npm --prefix site run convert",
+    "check": "npm --prefix site run check"
+  }
+}

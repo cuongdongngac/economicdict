@@ -1,0 +1,12 @@
+{
+  "name": "econdict-tools",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "One-shot converters and checkers for the economics bilingual dictionary",
+  "dependencies": {
+    "@napi-rs/canvas": "^0.1.77",
+    "katex": "^0.16.22",
+    "pdfjs-dist": "^4.10.38"
+  }
+}
