@@ -250,20 +250,39 @@ code.tex-raw { color: #b00; }
 .pwa-toast button { color: #ffd666; font-weight: 700; margin-left: 8px; }
 
 @media (max-width: 900px) {
-  .VPDoc { padding: 16px 12px 64px; }
-  .dict-topbar { padding: 10px 0 6px; }
+  .VPDoc { padding: 8px 8px 0; }
+  /* App shell: page fits the viewport, each panel scrolls on its own. */
+  .dict {
+    display: flex;
+    flex-direction: column;
+    height: calc(100vh - var(--vp-nav-height) - 8px);
+    height: calc(100dvh - var(--vp-nav-height) - 8px);
+  }
+  .dict-hero { flex: 0 0 auto; }
+  .dict-hero h1 { font-size: 1.2rem; margin: 2px 0; }
+  .dict-tagline { display: none; }
+  .dict-topbar { flex: 0 0 auto; padding: 8px 0 6px; }
   .dict-letters { flex-wrap: wrap; overflow-x: visible; white-space: normal; }
-  .dict-layout { flex-direction: column; }
+  .dict-layout { flex: 1 1 auto; min-height: 0; flex-direction: column; gap: 0; }
   .dict-sidebar {
     position: static;
     width: auto;
-    flex: none;
+    flex: 0 1 auto;
+    min-height: 0;
+    max-height: 38%;
     height: auto;
     border-right: none;
     border-bottom: 1px solid var(--vp-c-divider);
-    padding: 12px 0;
+    padding: 8px 0;
   }
-  .dict-results-wrap { max-height: 36vh; }
+  .dict-results-wrap { max-height: none; overscroll-behavior: contain; }
+  .dict-main {
+    flex: 1 1 auto;
+    min-height: 120px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding-top: 8px;
+  }
   .parallel { padding: 10px 12px; }
   .parallel-toggle { opacity: 0.85; }
 }

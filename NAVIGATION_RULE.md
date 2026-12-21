@@ -14,7 +14,7 @@ Rule dùng chung cho các web từ điển song ngữ. Đọc kèm `BILINGUAL_DI
 - Thanh tìm kiếm full-width ghim trên cùng; bên dưới chia 2 cột: sidebar kết quả trái (~320px, chỉ danh sách + dòng đếm) và khung đọc phải.
 - Nút gạt VI/EN chỉ có **một chỗ duy nhất** trên thanh Nav (slot `nav-bar-content-after`), không đặt thêm cạnh ô tìm kiếm. Nút này chỉ định hướng bắt đầu tra (VI→EN hay EN→VI): vừa đổi ngôn ngữ hiển thị, vừa đảo chiều tìm kiếm.
 - Dải chữ cái một hàng cuộn ngang trên desktop (giữ chiều cao thanh tìm kiếm ổn định); mobile cho xuống hàng.
-- Mobile (<=900px) giữ nguyên mọi quy tắc ghim: thanh tìm kiếm vẫn `sticky` dưới Nav; sidebar xếp chồng lên trên, danh sách kết quả cao tối đa 36vh và cuộn riêng; bấm kết quả thì trang cuộn tới khung đọc (nhờ `scroll-margin-top`).
+- Mobile (<=900px) là app shell: `.dict` cao đúng `100dvh` trừ Nav, trang tổng không cuộn; hero gọn (ẩn tagline), thanh tìm kiếm + sidebar kết quả (tối đa 38%) + khung đọc chia nhau chiều cao, mỗi khung cuộn riêng (`overscroll-behavior: contain`); trang hướng dẫn vẫn cuộn thường. Tắt pager (`prev/next: false`) để shell vừa khít.
 - Chống tràn màn hình hẹp: từ dài trong kết quả và bài đọc được ngắt (`overflow-wrap`), công thức KaTeX khối cuộn ngang trong khung.
 
 ## 3. Hành vi
