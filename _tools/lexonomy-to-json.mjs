@@ -529,7 +529,9 @@ async function main() {
     if (viText.trim().length > 150 && !VI_MARK.test(viText)) longViNoMarks.push(e.id + ' | ' + e.hw);
     const viTerm = extractViTerm(viParas);
     if (!viTerm) stats.missingViTerm++;
-    out.push({ id: e.id, hw: e.hw, vi: viTerm, en: enHtml, viBody: viHtml, fig: /dict-fig/.test(enHtml + viHtml) ? 1 : 0 });
+    const audioFile = path.join(ROOT, 'site', 'public', 'audio', e.id + '.mp3');
+    const hasAudio = fs.existsSync(audioFile) && fs.statSync(audioFile).size >= 256;
+    out.push({ id: e.id, hw: e.hw, vi: viTerm, en: enHtml, viBody: viHtml, fig: /dict-fig/.test(enHtml + viHtml) ? 1 : 0, ...(hasAudio ? { audio: '/audio/' + e.id + '.mp3' } : {}) });
   }
 
   // Copy KaTeX assets for offline use

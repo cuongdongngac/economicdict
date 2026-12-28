@@ -8,5 +8,11 @@
     "@napi-rs/canvas": "^0.1.77",
     "katex": "^0.16.22",
     "pdfjs-dist": "^4.10.38"
+  },
+  "optionalDependencies": {
+    "@andresaya/edge-tts": "^1.9.2"
+  },
+  "scripts": {
+    "gen-audio": "node gen-audio.mjs"
   }
 }
