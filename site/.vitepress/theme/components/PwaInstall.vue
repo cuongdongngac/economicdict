@@ -6,7 +6,6 @@ const { t } = useI18n();
 const KEY = 'econdict-pwa-hide';
 const canInstall = ref(false);
 const showHelp = ref(false);
-const updateReady = ref(false);
 const isIos = ref(false);
 let deferred = null;
 
@@ -24,15 +23,23 @@ onMounted(() => {
   if ('serviceWorker' in navigator) {
     navigator.serviceWorker.getRegistration().then((reg) => {
       if (!reg) return;
+      // Silent background updates: apply the waiting worker at once, no toast.
+      const apply = () => { try { reg.waiting?.postMessage({ type: 'SKIP_WAITING' }); } catch { /* noop */ } };
+      if (reg.waiting) apply();
       reg.addEventListener('updatefound', () => {
         const w = reg.installing;
         if (!w) return;
         w.addEventListener('statechange', () => {
-          if (w.state === 'installed' && navigator.serviceWorker.controller) updateReady.value = true;
+          if (w.state === 'installed' && navigator.serviceWorker.controller) apply();
         });
       });
+      const poll = () => { try { reg.update(); } catch { /* offline */ } };
+      setInterval(poll, 60 * 60 * 1000);
+      document.addEventListener('visibilitychange', () => { if (!document.hidden) poll(); });
     });
-    navigator.serviceWorker.addEventListener('controllerchange', () => location.reload());
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (document.hidden) location.reload(); // refresh silently while unseen
+    });
   }
 });
 
@@ -50,12 +57,6 @@ function dismiss() {
   canInstall.value = false;
   localStorage.setItem(KEY, String(Date.now() + 7 * 864e5));
 }
-
-function applyUpdate() {
-  navigator.serviceWorker.getRegistration().then((reg) => {
-    reg?.waiting?.postMessage({ type: 'SKIP_WAITING' });
-  });
-}
 </script>
 
 <template>
@@ -67,9 +68,6 @@ function applyUpdate() {
       <p v-if="isIos" v-html="t.pwaIos"></p>
       <p v-else v-html="t.pwaOther"></p>
       <button class="pwa-btn" @click="showHelp = false">{{ t.pwaGotIt }}</button>
-    </div>
-    <div v-if="updateReady" class="pwa-toast" role="status">
-      {{ t.pwaUpdate }} <button @click="applyUpdate">{{ t.pwaUpdateBtn }}</button>
     </div>
   </div>
 </template>
