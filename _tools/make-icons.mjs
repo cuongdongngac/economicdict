@@ -11,7 +11,7 @@ function draw(size, maskable) {
   const c = createCanvas(size, size);
   const g = c.getContext('2d');
   const r = maskable ? 0 : size * 0.1875;
-  g.fillStyle = '#0066cc';
+  g.fillStyle = '#0d7a5f';
   g.beginPath();
   g.roundRect(0, 0, size, size, r);
   g.fill();
@@ -21,7 +21,7 @@ function draw(size, maskable) {
   g.textAlign = 'center';
   g.textBaseline = 'middle';
   g.fillText('KT', size / 2, size * (maskable ? 0.46 : 0.52));
-  g.fillStyle = '#9ec7f0';
+  g.fillStyle = '#a8dccd';
   const w = size * 0.53 * k, h = size * 0.027 * k;
   g.beginPath();
   g.roundRect((size - w) / 2, size * (maskable ? 0.66 : 0.76), w, h, h / 2);

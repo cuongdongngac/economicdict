@@ -13,7 +13,7 @@ export default defineConfig({
     ['link', { rel: 'icon', type: 'image/svg+xml', href: '/icons/icon.svg' }],
     ['link', { rel: 'icon', type: 'image/png', sizes: '32x32', href: '/icons/icon-32.png' }],
     ['link', { rel: 'apple-touch-icon', href: '/icons/apple-touch-icon.png' }],
-    ['meta', { name: 'theme-color', content: '#0066cc' }],
+    ['meta', { name: 'theme-color', content: '#0d7a5f' }],
   ],
   themeConfig: {
     siteTitle: 'Từ điển Kinh tế Oxford',
