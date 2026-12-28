@@ -1,0 +1,8 @@
+/* Economics brand colors (Oxford blue). Mirrors the shape of the sample brand.css. */
+:root {
+  --vp-c-brand-1: #0066cc;
+  --vp-c-brand-2: #0053a6;
+  --vp-c-brand-3: #003f7d;
+  --vp-c-brand-soft: #e3eefb;
+  --dict-soft-bg: #f0f6fd;
+}

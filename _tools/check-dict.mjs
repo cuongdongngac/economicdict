@@ -104,19 +104,19 @@ assert(cra, 'headword "credit-rating agency" missing');
 assert(cra && byId.get('12710').en.includes('data-id="' + cra.id + '"'), '12710 See-link broken');
 
 // ---------- Group 3: search behavior (same lib as the web UI) ----------
-const r1 = search(entries, 'acc', 'en', 10);
+const r1 = search(entries, 'acc', 'src', 10);
 assert(r1.length > 0 && r1[0].hw.toLowerCase().startsWith('acc'), 'prefix search broken: ' + r1.slice(0, 3).map(e => e.hw).join(','));
 const r2 = search(entries, 'lam phat', 'vi', 10);
 assert(r2.some(e => e.hw === 'inflation'), 'accent-insensitive VI search broken');
-const r3 = search(entries, 'pricing', 'en', 60);
+const r3 = search(entries, 'pricing', 'src', 60);
 assert(r3.length > 0, 'substring search broken');
 const letters = lettersFor(entries, 'vi');
 assert(letters.includes('A') && letters.includes('L'), 'letter index broken: ' + letters.join(''));
-const bA = byLetter(entries, 'en', 'A');
+const bA = byLetter(entries, 'src', 'A');
 assert(bA.length > 100 && bA.every(e => e.hw[0].toLowerCase() === 'a' || /^[^a-z]/i.test(e.hw) === false || true), 'byLetter broken');
 const hl = highlight('lạm phát', 'lam phat');
 assert(hl.includes('<mark>') && hl.includes('ạm'), 'highlight breaks diacritics: ' + hl);
-const kv = Object.keys(STRINGS.vi).sort(), ke = Object.keys(STRINGS.en).sort();
+const kv = Object.keys(STRINGS.vi).sort(), ke = Object.keys(STRINGS.src).sort();
 assert(JSON.stringify(kv) === JSON.stringify(ke), 'i18n key mismatch: vi=' + kv.length + ' en=' + ke.length);
 
 // ---------- Report ----------

@@ -1,11 +1,5 @@
-/* Economics bilingual dictionary theme (light only, brand blue). */
-:root {
-  --vp-c-brand-1: #0066cc;
-  --vp-c-brand-2: #0053a6;
-  --vp-c-brand-3: #003f7d;
-  --vp-c-brand-soft: #e3eefb;
-  --dict-soft-bg: #f0f6fd;
-}
+/* Bilingual specialist dictionary theme (light only, brand colors from brand.css). */
+@import './brand.css';
 
 /* Full-bleed reading area: use the whole screen on desktop and mobile */
 .VPDoc .container,
@@ -15,6 +9,23 @@
 h1 { color: var(--vp-c-brand-3); }
 
 /* ---- Hero + guide (bilingual, driven by VI/EN mode) ---- */
+.VPNavBarTitle .logo {
+  height: 30px;
+  width: 30px;
+  margin-right: 8px;
+}
+.dict-hero {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.dict-hero-logo {
+  width: 54px;
+  height: 54px;
+  flex: 0 0 auto;
+  object-fit: contain;
+}
+.dict-hero-text { min-width: 0; }
 .dict-hero h1 { margin-bottom: 0; }
 .dict-tagline { color: var(--vp-c-text-2); margin-top: 4px; }
 .guide-content { max-width: 860px; }
@@ -72,6 +83,35 @@ h1 { color: var(--vp-c-brand-3); }
 }
 .dict-row input[type="search"]:focus {
   outline: 2px solid var(--vp-c-brand-1);
+  border-color: var(--vp-c-brand-1);
+}
+.dict-bands {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 8px;
+}
+.dict-bands .dict-letters {
+  margin-top: 0;
+  align-items: center;
+}
+.dict-band-tag {
+  flex: 0 0 auto;
+  min-width: 28px;
+  padding: 2px 6px;
+  margin-right: 4px;
+  border-radius: 5px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-align: center;
+  color: var(--vp-c-text-2);
+  background: var(--dict-soft-bg);
+  border: 1px solid var(--vp-c-divider);
+}
+.dict-band-tag.on {
+  color: var(--vp-c-brand-1);
+  background: var(--vp-c-brand-soft);
   border-color: var(--vp-c-brand-1);
 }
 .dict-letters {
@@ -140,7 +180,7 @@ h1 { color: var(--vp-c-brand-3); }
   font-weight: 600;
 }
 
-/* ---- Parallel entry block (peek button pinned in place, cf. Sociology) ---- */
+/* ---- Parallel entry block ---- */
 .parallel {
   position: relative;
   border: 1px solid var(--vp-c-divider);
@@ -162,8 +202,51 @@ h1 { color: var(--vp-c-brand-3); }
   padding-right: 52px;
   margin-bottom: 8px;
 }
-.parallel-term { margin: 0 !important; font-size: 1.35rem; color: var(--vp-c-brand-3); }
-.parallel-alt { color: var(--vp-c-text-2); }
+.parallel-term {
+  margin: 0 !important;
+  font-size: 1.35rem;
+  color: var(--vp-c-brand-3);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.parallel-alt {
+  color: var(--vp-c-text-2);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.audio-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 50%;
+  background: var(--vp-c-bg);
+  color: var(--vp-c-brand-1);
+  cursor: pointer;
+  flex: 0 0 auto;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+}
+.audio-btn-sm {
+  width: 24px;
+  height: 24px;
+}
+.audio-btn:hover {
+  background: var(--vp-c-brand-soft);
+  border-color: var(--vp-c-brand-1);
+}
+.audio-btn.playing {
+  background: var(--vp-c-brand-1);
+  border-color: var(--vp-c-brand-1);
+  color: #fff;
+  transform: scale(1.06);
+}
 .parallel-toggle {
   position: absolute;
   top: 8px;
@@ -215,10 +298,36 @@ h1 { color: var(--vp-c-brand-3); }
 .parallel-second-body { color: var(--vp-c-text-2); font-size: 0.95em; line-height: 1.68; }
 a.xref { color: var(--vp-c-brand-1); text-decoration: underline dotted; }
 
-/* ---- Figures & formulas ---- */
-.dict-fig { margin: 12px auto; max-width: 620px; text-align: center; }
-.dict-fig svg { max-width: 100%; height: auto; }
-.dict-fig img { max-width: 100%; height: auto; }
+/* ---- Figures, tables & formulas (Docling MD ready) ---- */
+.dict-fig { margin: 12px auto; max-width: 640px; text-align: center; }
+.dict-fig svg,
+.dict-fig img { max-width: 100%; height: auto; border-radius: 6px; }
+.dict-fig figcaption {
+  margin-top: 6px;
+  font-size: 0.85em;
+  color: var(--vp-c-text-2);
+}
+.dict-table-wrap {
+  overflow-x: auto;
+  margin: 10px 0;
+}
+.dict-table-wrap table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.94em;
+  background: var(--vp-c-bg);
+}
+.dict-table-wrap th,
+.dict-table-wrap td {
+  border: 1px solid var(--vp-c-divider);
+  padding: 6px 10px;
+  text-align: left;
+}
+.dict-table-wrap th {
+  background: var(--vp-c-brand-soft);
+  color: var(--vp-c-brand-3);
+  font-weight: 600;
+}
 .katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
 code.tex-raw { color: #b00; }
 
@@ -253,8 +362,9 @@ code.tex-raw { color: #b00; }
     height: calc(100vh - var(--vp-nav-height) - 8px);
     height: calc(100dvh - var(--vp-nav-height) - 8px);
   }
-  .dict-hero { flex: 0 0 auto; }
-  .dict-hero h1 { font-size: 1.2rem; margin: 2px 0; }
+  .dict-hero { flex: 0 0 auto; gap: 10px; }
+  .dict-hero-logo { width: 34px; height: 34px; }
+  .dict-hero h1 { font-size: 1.15rem; margin: 2px 0; line-height: 1.25; }
   .dict-tagline { display: none; }
   .dict-topbar { flex: 0 0 auto; padding: 8px 0 6px; }
   .dict-letters { flex-wrap: wrap; overflow-x: visible; white-space: normal; }
@@ -281,41 +391,3 @@ code.tex-raw { color: #b00; }
   .parallel { padding: 10px 12px; }
   .parallel-toggle { opacity: 0.85; }
 }
-
-/* ---- Audio pronunciation button (ported from Epidemiology sample) ---- */
-.audio-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 28px;
-  height: 28px;
-  padding: 0;
-  border: 1px solid var(--vp-c-divider);
-  border-radius: 50%;
-  background: var(--vp-c-bg);
-  color: var(--vp-c-brand-1);
-  cursor: pointer;
-  flex: 0 0 auto;
-  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
-}
-.audio-btn-sm {
-  width: 24px;
-  height: 24px;
-}
-.audio-btn:hover {
-  background: var(--vp-c-brand-soft);
-  border-color: var(--vp-c-brand-1);
-}
-.audio-btn.playing {
-  background: var(--vp-c-brand-1);
-  border-color: var(--vp-c-brand-1);
-  color: #fff;
-  transform: scale(1.06);
-}
-.parallel-term {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  flex-wrap: wrap;
-}
-
